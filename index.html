@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Лида, Никита и Тиша — 2 года вместе! ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fef9f0 0%, #ffe6e9 100%);
+            font-family: 'Quicksand', sans-serif;
+            color: #4a2c2c;
+            padding: 2rem 1.5rem;
+            position: relative;
+            overflow-x: hidden;
+            animation: bgPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { background: linear-gradient(145deg, #fef9f0 0%, #ffe6e9 100%); }
+            50% { background: linear-gradient(145deg, #fff5ed 0%, #ffdfe4 100%); }
+        }
+
+        /* Падающие сердечки */
+        .heart {
+            position: fixed;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 999;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Мерцающие звёзды */
+        .star {
+            position: fixed;
+            pointer-events: none;
+            z-index: 998;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .anniversary-card {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 255, 245, 0.78);
+            backdrop-filter: blur(3px);
+            border-radius: 3rem;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(255, 215, 200, 0.6);
+            overflow: hidden;
+            padding: 2rem 2rem 3rem;
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeInScale 0.6s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #c96f6f, #b34e4e, #d9896a);
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero .sub {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #b45f5b;
+            background: #fff0e7cc;
+            display: inline-block;
+            padding: 0.3rem 1.8rem;
+            border-radius: 40px;
+            margin-top: 12px;
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .date-badge {
+            text-align: center;
+            margin: 0.8rem 0 2rem;
+            font-weight: 600;
+            background: #fffaef;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            color: #ad5e4c;
+            animation: pulse 2s ease infinite, glow 2s ease-in-out infinite;
+            box-shadow: 0 0 10px rgba(173, 94, 76, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px rgba(173, 94, 76, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(173, 94, 76, 0.6); }
+        }
+
+        .photo-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .photo-item {
+            flex: 1 1 260px;
+            max-width: 300px;
+            background: #fffef7;
+            border-radius: 32px;
+            box-shadow: 0 18px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #ffdad2;
+            animation: fadeInUp 0.6s ease-out backwards;
+            animation-delay: calc(var(--order, 0) * 0.1s);
+        }
+
+        .photo-item:nth-child(1) { --order: 1; }
+        .photo-item:nth-child(2) { --order: 2; }
+        .photo-item:nth-child(3) { --order: 3; }
+        .photo-item:nth-child(4) { --order: 4; }
+
+        .photo-item:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 28px 40px rgba(0, 0, 0, 0.15);
+            border-color: #e6a090;
+        }
+
+        .photo-frame {
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(125deg, #ffe4db, #ffcdc2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .photo-item:hover .photo-frame::before {
+            left: 100%;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-item:hover .photo-frame img {
+            transform: scale(1.08);
+        }
+
+        .photo-label {
+            padding: 12px 10px;
+            background: white;
+            text-align: center;
+            font-weight: 600;
+            color: #ad6a5c;
+            border-top: 1px solid #ffddd3;
+            font-size: 0.85rem;
+        }
+
+        .cat-badge {
+            border: 2px solid #bc8f7a;
+            animation: catGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes catGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(188, 143, 122, 0.4); border-color: #bc8f7a; }
+            50% { box-shadow: 0 0 0 10px rgba(188, 143, 122, 0); border-color: #d9a692; }
+        }
+
+        .cat-badge .photo-label {
+            background: #fef7ef;
+            color: #7c5b4b;
+        }
+
+        .love-message {
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .animated-love {
+            font-family: 'Playfair Display', cursive;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #e65c4f, #ef8b6e, #c93e5c, #e65c4f);
+            background-size: 300% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+            animation: shimmer 3s linear infinite, floatText 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .animated-love:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 15px rgba(230, 92, 79, 0.5));
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .poem {
+            background: rgba(255, 247, 240, 0.8);
+            padding: 1.8rem;
+            border-radius: 2rem;
+            margin: 1.5rem 0;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #492e28;
+            border: 1px solid #ffe1d4;
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .poem p {
+            margin: 0.6rem 0;
+            animation: sway 3s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .poem p:nth-child(1) { animation-delay: 0s; }
+        .poem p:nth-child(2) { animation-delay: 0.2s; }
+        .poem p:nth-child(3) { animation-delay: 0.4s; }
+        .poem p:nth-child(4) { animation-delay: 0.6s; }
+        .poem p:nth-child(5) { animation-delay: 0.8s; }
+        .poem p:nth-child(6) { animation-delay: 1s; }
+        .poem p:nth-child(7) { animation-delay: 1.2s; }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        .signature {
+            font-style: italic;
+            margin-top: 1rem;
+            font-weight: 500;
+            color: #bf6e5c;
+            animation: heartbeat 1.5s ease infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .cat-icon {
+            display: inline-block;
+            animation: catMove 2s ease infinite;
+            cursor: pointer;
+        }
+
+        @keyframes catMove {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            25% { transform: rotate(10deg) translateY(-3px); }
+            75% { transform: rotate(-10deg) translateY(3px); }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.8rem;
+            color: #b17c6e;
+            border-top: 1px dashed #ffcfc2;
+            padding-top: 1.5rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @media (max-width: 800px) {
+            .animated-love {
+                font-size: 2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Блестящий текст */
+        .sparkle {
+            position: relative;
+            display: inline-block;
+        }
+
+        .sparkle::after {
+            content: '✨';
+            position: absolute;
+            animation: sparkleFloat 1.5s ease infinite;
+        }
+
+        @keyframes sparkleFloat {
+            0%, 100% { opacity: 0; transform: translate(-10px, -10px); }
+            50% { opacity: 1; transform: translate(0, -15px); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Падающие сердечки будут добавлены через JS -->
+
+<div class="anniversary-card">
+    <div class="hero">
+        <h1>✨ Лида, Никита & Тиша ✨</h1>
+        <div class="sub">💕 2 года нежности, счастья и мурчания 💕</div>
+    </div>
+    <div class="date-badge">
+        🎂 29 апреля 2026 — наша вторая годовщина! 🎂
+    </div>
+
+    <!-- ============================================= -->
+    <!-- ==== 📸 КАК ВСТАВИТЬ СВОИ ФОТОГРАФИИ 📸 ==== -->
+    <!-- ============================================= -->
+    <!-- 
+        ВНИМАНИЕ: Вместо "ЗАМЕНИТЕ_НА_ССЫЛКУ_ИЛИ_ИМЯ_ФАЙЛА" вставьте вашу ссылку!
+        
+        СПОСОБЫ:
+        1. Фото в той же папке: src="foto1.jpg"
+        2. Фото на GitHub RAW: src="https://raw.githubusercontent.com/ваш_аккаунт/репозиторий/main/foto.jpg"
+        3. Хостинг картинок (imgbb.com): src="https://i.ibb.co/ваша_ссылка.jpg"
+    -->
+    <!-- ============================================= -->
+
+    <div class="photo-gallery">
+        
+        <!-- ФОТО 1: Лида и Никита -->
+        <div class="photo-item">
+            <div class="photo-frame">
+                <img src="82G4PmZnSt8cOdMqCjp-duo2Iaah1z5Qj_3yJqd2TTF23OI0PXyi1X1ooebWxSE3Udvl0bFCCYDh5ZPTKmopV0OM.jpg" alt="Лида и Никита">
+            </div>
+            <div class="photo-label">
+                🌸 Наша прекрасная история 🌸
+            </div>
+        </div>
+
+        <!-- ФОТО 2: Лида и Никита -->
+        <div class="photo-item">
+            <div class="photo-frame">
+                <img src="nGereFJtSgB4uDBXVaSwojfZKJYeXmpHuaDs-ihtsrUIqVbFvkR2RFfMRK1nFUW_EUkXeZIVqT_YHLY3K2F8f0Tl.jpg" alt="Счастливая пара">
+            </div>
+            <div class="photo-label">
+                🌊 Наше счастье каждый день 🌊
+            </div>
+        </div>
+
+        <!-- ФОТО 3: Лида и Никита -->
+        <div class="photo-item">
+            <div class="photo-frame">
+                <img src="5CqahgZceMeZla81cSbc-TFwiZgGr6tJtDOI104w8abaCzlFKQGCtT_4zIaY3DUGPuNu9DTzvIPSOUJvYz6yDktu.jpg" alt="Домашнее тепло">
+            </div>
+            <div class="photo-label">
+                ☕️ Днюха эщ ☕️
+            </div>
+        </div>
+
+        <!-- ФОТО 4: Серый кот ТИХОН -->
+        <div class="photo-item cat-badge">
+            <div class="photo-frame">
+                <img src="ZdHmaH9yaAuBi_UE7EjE1sizV5olFdK4I0Q5m5NPxaSgOcElmKNx62P-nyySC4BmuF8P6whOEInyrVCoaX__F5Ej.jpg" alt="Серый кот Тихон">
+            </div>
+            <div class="photo-label">
+                🐾 Наш серый котик Тихон 🐾
+            </div>
+        </div>
+    </div>
+
+    <div class="love-message">
+        <div class="animated-love" id="loveMessage">
+            💗 Я люблю тебя, Лида! 💗
+        </div>
+        <div style="font-size: 1rem; margin-top: 8px;">
+            и нашего серого Тихона тоже 
+            <span class="cat-icon" id="catIcon">🐱❤️</span>
+        </div>
+    </div>
+
+    <div class="poem">
+        <p>💫 Два года — целая вечность и лишь миг,</p>
+        <p>Когда с тобой, Лида, сердце бьётся в такт.</p>
+        <p>Твой смех — как свет, твой взгляд — как счастья лик,</p>
+        <p>Ты — мой дом, и это главный факт.</p>
+        <p>🌟 Спасибо за каждый рассвет и закат,</p>
+        <p>За руки, что согревают в мороз.</p>
+        <p>Никита & Лида — неразлучный отряд,</p>
+        <p>Пусть расцветает наш сад из роз!</p>
+        <p>😻 А ещё у нас есть Тихон — серый котик-мурлыка,</p>
+        <p>Он ловит лучи и смотрит на нас с улыбкой.</p>
+        <p>Три сердца в унисон — любовь наша велика,</p>
+        <p>С годовщиной, родная! Счастье — не ошибка!</p>
+        <div class="signature">— Навсегда твой Никита. И мяу от Тиши! 🐱</div>
+    </div>
+
+    <div class="footer">
+        💑 2 года вместе | Лида & Никита & Тиша (серый котик) | 28.04.2026 💑
+        <br>
+        <span style="font-size: 0.7rem;">✨ Пусть каждый день будет полон любви и мурчания ✨</span>
+    </div>
+</div>
+
+<script>
+    // ============================================
+    // 🎆 АНИМАЦИИ: ПАДАЮЩИЕ СЕРДЕЧКИ И ЗВЁЗДЫ
+    // ============================================
+    
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = ['❤️', '💖', '💗', '💓', '💕', '💝'][Math.floor(Math.random() * 6)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(heart);
+        
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }
+    
+    function createStar() {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.innerHTML = ['⭐', '🌟', '✨', '💫'][Math.floor(Math.random() * 4)];
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.fontSize = (Math.random() * 15 + 10) + 'px';
+        star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        document.body.appendChild(star);
+        
+        setTimeout(() => {
+            star.remove();
+        }, 4000);
+    }
+    
+    // Запускаем сердечки каждые 0.8 секунды
+    setInterval(createHeart, 800);
+    // Запускаем звёзды каждые 2 секунды
+    setInterval(createStar, 2000);
+    
+    // Анимация для котика при клике
+    const catIcon = document.getElementById('catIcon');
+    if (catIcon) {
+        catIcon.addEventListener('click', function() {
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = 'catMove 0.5s ease';
+            }, 10);
+            setTimeout(() => {
+                this.style.animation = 'catMove 2s ease infinite';
+            }, 500);
+            
+            // Мяу!
+            const meow = document.createElement('div');
+            meow.textContent = '🐱 Мяу! 🐱';
+            meow.style.position = 'fixed';
+            meow.style.bottom = '20px';
+            meow.style.right = '20px';
+            meow.style.background = '#ffefea';
+            meow.style.padding = '10px 15px';
+            meow.style.borderRadius = '30px';
+            meow.style.fontWeight = 'bold';
+            meow.style.color = '#b45f5b';
+            meow.style.zIndex = '1000';
+            meow.style.animation = 'fadeInUp 0.3s ease';
+            document.body.appendChild(meow);
+            setTimeout(() => meow.remove(), 1500);
+        });
+    }
+    
+    // Анимация для надписи "Я люблю тебя, Лида" при клике
+    const loveMsg = document.getElementById('loveMessage');
+    if (loveMsg) {
+        loveMsg.addEventListener('click', function() {
+            this.style.animation = 'none';
+            setTimeout(() => {
+                this.style.animation = 'shimmer 3s linear infinite, floatText 2s ease-in-out infinite';
+                this.style.transform = 'scale(1.1)';
+            }, 10);
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 300);
+        });
+    }
+    
+    // Добавляем блестящие искры вокруг заголовка
+    setInterval(() => {
+        const sparkles = document.querySelectorAll('.sparkle');
+    }, 1000);
+</script>
+
+<!-- 
+    ============================================
+    📌 ИНСТРУКЦИЯ ДЛЯ GITHUB:
+    ============================================
+    
+    1. Создайте репозиторий на GitHub
+    2. Загрузите этот файл (назовите index.html)
+    3. Загрузите свои фото в ТУ ЖЕ папку
+    4. В строках с <img src="..."> измените пути:
+       - src="foto1.jpg" (если фото в той же папке)
+       - или src="https://raw.githubusercontent.com/ваш_аккаунт/репозиторий/main/foto.jpg"
+    5. Сохраните и закоммитьте
+    6. Включите GitHub Pages: Settings → Pages → Branch: main → Save
+    
+    Через минуту сайт будет доступен по ссылке!
+    
+    ============================================
+    🎉 ГОТОВО! Поздравляю с годовщиной! 🎉
+    ============================================
+-->
+</body>
+</html>
